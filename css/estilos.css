@@ -1,0 +1,824 @@
+/* ==========================================================
+   Currículum digital — Leonardo López Meza
+   Hoja de estilos compartida por las 5 páginas.
+   Basada en la guía visual de Stitch (academic_engineering_portfolio).
+   ========================================================== */
+
+/* ---------- 1. Variables de diseño ---------- */
+:root {
+  /* Colores */
+  --color-primario: #1d4ed8;
+  --color-primario-oscuro: #0037b0;
+  --color-secundario: #0ea5e9;
+  --color-texto: #111c2d;
+  --color-texto-suave: #434655;
+  --color-gris: #64748b;
+  --color-fondo: #f8fafc;
+  --color-superficie: #ffffff;
+  --color-suave: #f0f3ff;
+  --color-suave-2: #e7eeff;
+  --color-borde: #e2e8f0;
+  --color-borde-fuerte: #cbd5e1;
+  --color-acento-fondo: #eff6ff;
+  --color-acento-borde: #bfdbfe;
+  --color-marcador: #fff7e6;
+  --color-marcador-borde: #f5b544;
+
+  /* Tipografía */
+  --fuente-texto: "Inter", "Segoe UI", Arial, sans-serif;
+  --fuente-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  /* Medidas */
+  --ancho-max: 1120px;
+  --radio: 6px;
+  --espacio: 1.5rem;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+a {
+  color: var(--color-primario);
+}
+
+a:hover {
+  color: var(--color-primario-oscuro);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.25;
+  margin-top: 0;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+h2 {
+  font-size: 1.375rem;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin-bottom: 0.25rem;
+}
+
+p {
+  margin-top: 0;
+}
+
+.contenedor {
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* ---------- 3. Encabezado y menú ---------- */
+.encabezado {
+  background-color: var(--color-superficie);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.encabezado .contenedor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.marca {
+  text-decoration: none;
+  color: var(--color-texto);
+}
+
+.marca strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.marca span {
+  font-family: var(--fuente-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.menu a {
+  display: block;
+  padding: 0.4rem 0.7rem;
+  border-radius: 4px;
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  color: var(--color-texto);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  background-color: var(--color-suave-2);
+  color: var(--color-primario);
+}
+
+/* Página actual: se marca con la clase "activo" en cada archivo HTML */
+.menu a.activo {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+/* ---------- 4. Estructura principal ---------- */
+/* "main.contenedor" para no perder el espacio vertical al combinarse con .contenedor */
+main.contenedor {
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.seccion {
+  margin-bottom: 2rem;
+}
+
+.cabecera-pagina {
+  margin-bottom: 2rem;
+}
+
+.cabecera-pagina p {
+  font-size: 1.1rem;
+  color: var(--color-texto-suave);
+  max-width: 680px;
+}
+
+/* Rejillas */
+.rejilla-2 {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--espacio);
+  align-items: start;
+}
+
+.rejilla-mitad {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio);
+  align-items: start;
+}
+
+.rejilla-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio);
+}
+
+.columna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espacio);
+}
+
+/* ---------- 5. Componentes ---------- */
+
+/* Etiqueta monoespaciada (estilo "expediente") */
+.etiqueta {
+  display: inline-block;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-primario);
+  margin-bottom: 0.5rem;
+}
+
+.etiqueta-gris {
+  color: var(--color-gris);
+}
+
+/* Tarjeta */
+.tarjeta {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1.5rem;
+}
+
+.tarjeta:hover {
+  border-color: #94a3b8;
+}
+
+.tarjeta-suave {
+  background-color: var(--color-suave);
+}
+
+.tarjeta-destacada {
+  background-color: var(--color-suave-2);
+  border-color: var(--color-acento-borde);
+}
+
+.titulo-tarjeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.titulo-tarjeta h2 {
+  margin-bottom: 0;
+}
+
+/* Bloque de dato (título pequeño + valor) */
+.dato {
+  background-color: var(--color-suave);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.dato .etiqueta {
+  margin-bottom: 0.1rem;
+  color: var(--color-texto-suave);
+}
+
+.dato p {
+  margin: 0;
+  font-weight: 600;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.datos-columna {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Chips (tecnologías y habilidades) */
+.chips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chips li {
+  background-color: #f1f5f9;
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  padding: 0.2rem 0.55rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: #334155;
+}
+
+.chips-grandes li {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.8rem;
+}
+
+/* Insignia de estado */
+.insignia {
+  display: inline-block;
+  background-color: var(--color-acento-fondo);
+  border: 1px solid var(--color-acento-borde);
+  border-radius: 4px;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--color-primario);
+}
+
+/* Lista con flecha › */
+.lista-flecha {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+}
+
+.lista-flecha li {
+  padding-left: 1.1rem;
+  position: relative;
+  margin-bottom: 0.3rem;
+}
+
+.lista-flecha li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  color: var(--color-secundario);
+  font-weight: 700;
+}
+
+/* Botones */
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.boton {
+  display: inline-block;
+  padding: 0.7rem 1.4rem;
+  border-radius: 4px;
+  border: 1px solid transparent;
+  background-color: var(--color-primario);
+  color: #ffffff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background-color: #1e40af;
+  color: #ffffff;
+}
+
+.boton-secundario {
+  background-color: var(--color-superficie);
+  color: var(--color-texto);
+  border-color: var(--color-borde-fuerte);
+}
+
+.boton-secundario:hover {
+  background-color: #f1f5f9;
+  border-color: var(--color-primario);
+  color: var(--color-primario);
+}
+
+/* Marcador editable: texto o dato pendiente */
+.marcador {
+  background-color: var(--color-marcador);
+  border: 1px dashed var(--color-marcador-borde);
+  border-radius: 4px;
+  padding: 0.1rem 0.4rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.85em;
+  color: #8a5a00;
+}
+
+.aviso {
+  background-color: var(--color-marcador);
+  border: 1px dashed var(--color-marcador-borde);
+  border-radius: var(--radio);
+  padding: 1rem 1.25rem;
+  font-size: 0.9rem;
+  color: #6b4700;
+}
+
+/* ---------- 6. Página Inicio ---------- */
+.presentacion {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.foto {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+/* Espacio reservado para la fotografía profesional */
+.foto-marcador {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--color-suave);
+  border: 2px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio);
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+.foto-marcador strong {
+  font-size: 3rem;
+  color: var(--color-primario);
+  font-family: var(--fuente-texto);
+}
+
+.subtitulo {
+  font-size: 1.25rem;
+  color: #006591;
+  margin-bottom: 1rem;
+}
+
+.texto-grande {
+  font-size: 1.1rem;
+  color: var(--color-texto-suave);
+}
+
+.barra-superior {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background-color: var(--color-suave);
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.barra-superior strong {
+  color: var(--color-primario);
+}
+
+/* ---------- 7. Línea de tiempo (Formación) ---------- */
+.linea-tiempo {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--color-borde);
+}
+
+.linea-tiempo > li {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.linea-tiempo > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.5rem - 6px);
+  top: 1.7rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+}
+
+.linea-tiempo > li.previo::before {
+  background-color: var(--color-gris);
+}
+
+.fecha {
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  background-color: var(--color-acento-fondo);
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+  white-space: nowrap;
+}
+
+.institucion {
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+}
+
+/* Lista de cursos y certificados */
+.cursos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.cursos li {
+  background-color: var(--color-suave);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+}
+
+.cursos h3 {
+  font-size: 1rem;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--color-texto-suave);
+}
+
+.meta a {
+  font-weight: 600;
+}
+
+/* ---------- 8. Habilidades (Logros) ---------- */
+.habilidades {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.habilidades li {
+  margin-bottom: 1rem;
+}
+
+.habilidad-nombre {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+
+.habilidad-nombre span {
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-texto-suave);
+}
+
+/* Barra de nivel: el ancho cambia según la clase */
+.barra {
+  height: 8px;
+  background-color: var(--color-suave-2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barra span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-primario);
+}
+
+.nivel-basico {
+  width: 35%;
+}
+
+.nivel-intermedio {
+  width: 65%;
+}
+
+.nivel-avanzado {
+  width: 85%;
+}
+
+.nivel-nativo {
+  width: 100%;
+}
+
+.leyenda {
+  font-size: 0.8rem;
+  color: var(--color-gris);
+  margin: 0;
+}
+
+.logros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.logros li {
+  background-color: var(--color-suave);
+  border-left: 3px solid var(--color-primario);
+  border-radius: 4px;
+  padding: 0.85rem 1rem;
+}
+
+.logros p {
+  margin: 0;
+}
+
+.figura {
+  margin: 1rem 0 0;
+}
+
+.figura img {
+  border: 1px solid var(--color-borde);
+  border-radius: 4px;
+}
+
+.figura figcaption {
+  font-size: 0.8rem;
+  color: var(--color-gris);
+  margin-top: 0.4rem;
+}
+
+/* ---------- 9. Portafolio ---------- */
+.proyecto {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 2rem;
+  align-items: start;
+  margin-bottom: var(--espacio);
+}
+
+.captura-marcador {
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  background-color: var(--color-suave);
+  border: 2px dashed var(--color-borde-fuerte);
+  border-radius: var(--radio);
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  color: var(--color-texto-suave);
+}
+
+/* Imagen del proyecto: se recorta a 4:3 para mantener la tarjeta compacta */
+.imagen-proyecto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 55%;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+
+.proyecto h2 {
+  font-size: 1.375rem;
+}
+
+.subtitulo-mono {
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-texto-suave);
+  margin: 1rem 0 0.4rem;
+}
+
+.enlace-proyecto {
+  display: block;
+  margin-top: 1.25rem;
+  background-color: var(--color-suave);
+  border-radius: 4px;
+  padding: 0.6rem 1rem;
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+}
+
+/* ---------- 10. Pie de página ---------- */
+.pie {
+  background-color: var(--color-suave);
+  border-top: 1px solid var(--color-borde);
+  padding: 1.5rem 0;
+  font-size: 0.85rem;
+  color: var(--color-texto-suave);
+}
+
+.pie .contenedor {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pie p {
+  margin: 0;
+}
+
+.pie .mono {
+  font-family: var(--fuente-mono);
+}
+
+/* ---------- 11. Diseño adaptable ---------- */
+
+/* Tableta */
+@media (max-width: 1023px) {
+  .encabezado .contenedor {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .rejilla-2,
+  .rejilla-mitad {
+    grid-template-columns: 1fr;
+  }
+
+  .rejilla-3 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Móvil */
+@media (max-width: 767px) {
+  .contenedor {
+    padding: 0 1rem;
+  }
+
+  h1 {
+    font-size: 2rem;
+  }
+
+  .menu a {
+    background-color: var(--color-suave);
+  }
+
+  .presentacion {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .presentacion .foto,
+  .presentacion .foto-marcador {
+    max-width: 200px;
+    margin: 0 auto;
+  }
+
+  .presentacion .datos {
+    text-align: left;
+  }
+
+  .presentacion .botones {
+    justify-content: center;
+  }
+
+  .rejilla-3,
+  .datos,
+  .proyecto {
+    grid-template-columns: 1fr;
+  }
+
+  .tarjeta {
+    padding: 1.25rem;
+  }
+
+  .botones .boton {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ---------- 12. Utilidades ---------- */
+.texto-normal {
+  font-weight: 400;
+}
+
+.texto-sin-margen {
+  margin-bottom: 0;
+}
+
+.separado {
+  margin-top: 1rem;
+}
+
+.seccion-espacio {
+  margin-top: var(--espacio);
+}
+
+.datos-final {
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* Evita que los correos largos se salgan de la tarjeta */
+.dato p {
+  overflow-wrap: break-word;
+}
